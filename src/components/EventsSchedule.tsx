@@ -114,7 +114,7 @@ export const EventsSchedule: React.FC<EventsScheduleProps> = ({ events, theme })
                   <div className="flex items-center gap-2.5">
                     <Calendar className="w-4 h-4 text-[#C5A059] shrink-0" />
                     <span className="font-medium">
-                      {!event.date || /october|november/i.test(event.date)
+                      {!event.date || /January |november/i.test(event.date)
                         ? 'Thursday, 14 January 2027'
                         : event.date}
                     </span>
