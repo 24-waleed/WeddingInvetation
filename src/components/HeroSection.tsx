@@ -12,16 +12,17 @@ interface HeroSectionProps {
   onUpdateHeroPhoto?: (newPhotoUrl: string) => void;
 }
 
-const DEFAULT_WEDDING_DATE = new Date('2026-11-20T18:30:00+02:00');
-const DEFAULT_DISPLAY_DATE = 'Friday, 20 November 2026';
+const DEFAULT_WEDDING_DATE = new Date('2027-01-14T18:30:00+02:00');
+const DEFAULT_DISPLAY_DATE = 'Thursday, 14 January 2027';
+
+// Ignore any stale saved date (e.g. November 2026)
+const isStaleDisplayDate = (s?: string) => !s || /october|november|2026/i.test(s);
 
 const getSafeDate = (isoStr?: string): Date => {
   if (!isoStr) return DEFAULT_WEDDING_DATE;
-  const parsed = new Date(isoStr);
-  if (!isNaN(parsed.getTime())) return parsed;
-  const retry = new Date(isoStr.trim().replace(' ', 'T'));
-  if (!isNaN(retry.getTime())) return retry;
-  return DEFAULT_WEDDING_DATE;
+  const parsed = new Date(isoStr.trim().replace(' ', 'T'));
+  if (isNaN(parsed.getTime()) || parsed.getFullYear() === 2026) return DEFAULT_WEDDING_DATE;
+  return parsed;
 };
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ config, onScrollToNext }) => {
@@ -123,7 +124,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ config, onScrollToNext
             >
               <img
                 src={heroPhoto}
-                alt="The Happy Couple - Abdullah & Waad"
+                alt="The Happy Couple - Omar & Aya"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-[center_30%] transition-transform duration-1000 group-hover:scale-105"
               />
@@ -156,7 +157,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ config, onScrollToNext
             {config.couple.bride.shortName}
           </h1>
           <p className="font-serif-display text-base sm:text-lg text-[#6E5D52] tracking-wide mt-1 font-medium">
-            {config.weddingDate?.displayDate || DEFAULT_DISPLAY_DATE}
+            {isStaleDisplayDate(config.weddingDate?.displayDate)
+              ? DEFAULT_DISPLAY_DATE
+              : config.weddingDate.displayDate}
           </p>
         </motion.div>
 
