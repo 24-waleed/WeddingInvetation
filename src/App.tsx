@@ -62,16 +62,16 @@ export default function App() {
           },
           weddingDate: {
             ...initialWeddingConfig.weddingDate,
-            targetIso: '2026-11-20T18:30:00',
-            displayDate: 'Friday, 20 November 2026',
-            dayOfWeek: 'Friday',
+            targetIso: '2027-01-14T19:00:00',
+            displayDate: 'Thursday, 14 January 2027',
+            dayOfWeek: 'Thursday',
           },
           events:
             Array.isArray(parsed.events) && parsed.events.length > 0
               ? parsed.events.map((ev: any) => ({
                   ...ev,
-                  date: 'Friday, 20 November 2026',
-                  dateIso: '2026-11-20T18:30:00',
+                  date: 'Thursday, 14 January 2027',
+                  dateIso: '2027-01-14T19:00:00',
                   venueName:
                     !ev.venueName || ev.venueName.includes('Glasshouse') || ev.venueName.includes('Ayana')
                       ? initialWeddingConfig.events[0]?.venueName
@@ -181,22 +181,22 @@ export default function App() {
   useEffect(() => {
     setConfig((prev) => {
       const isDateOutdated =
-        prev.weddingDate?.displayDate !== 'Friday, 20 November 2026' ||
-        prev.events?.[0]?.date !== 'Friday, 20 November 2026';
+        prev.weddingDate?.displayDate !== 'Thursday, 14 January 2027' ||
+        prev.events?.[0]?.date !== 'Thursday, 14 January 2027';
       if (!isDateOutdated) return prev;
 
       const updated = {
         ...prev,
         weddingDate: {
           ...prev.weddingDate,
-          targetIso: '2026-11-20T18:30:00',
-          displayDate: 'Friday, 20 November 2026',
-          dayOfWeek: 'Friday',
+          targetIso: '2027-01-14T19:00:00',
+          displayDate: 'Thursday, 14 January 2027',
+          dayOfWeek: 'Thursday',
         },
         events: (prev.events || []).map((ev) => ({
           ...ev,
-          date: 'Friday, 20 November 2026',
-          dateIso: '2026-11-20T18:30:00',
+          date: 'Thursday, 14 January 2027',
+          dateIso: '2027-01-14T19:00:00',
         })),
       };
       try {
