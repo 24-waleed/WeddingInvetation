@@ -1,24 +1,26 @@
+EventsSchedule
+ · TSX
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Calendar, Clock, MapPin, Copy, Check, ExternalLink, Map } from 'lucide-react';
 import { WeddingEvent, FloralTheme } from '../types';
 import { WatercolorDivider, WatercolorCorner } from './WatercolorFlorals';
 import { BotanicalRoseHeaderOrnament } from './BotanicalRoseDecorations';
-
+ 
 interface EventsScheduleProps {
   events: WeddingEvent[];
   theme: FloralTheme;
 }
-
+ 
 export const EventsSchedule: React.FC<EventsScheduleProps> = ({ events, theme }) => {
   const [copiedId, setCopiedId] = useState<string | null>(null);
-
+ 
   const handleCopyAddress = (id: string, text: string) => {
     navigator.clipboard.writeText(text);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2500);
   };
-
+ 
   return (
     <section id="events" className="relative py-16 px-4 sm:px-6 bg-[#FCFAF6] overflow-hidden">
       {/* Background watercolor corner */}
@@ -48,7 +50,7 @@ export const EventsSchedule: React.FC<EventsScheduleProps> = ({ events, theme })
           className="w-36 sm:w-52 h-36 sm:h-52"
         />
       </motion.div>
-
+ 
       <div className="max-w-4xl mx-auto text-center relative z-10">
         {/* Section Header with reveal on scroll */}
         <motion.div
@@ -72,7 +74,7 @@ export const EventsSchedule: React.FC<EventsScheduleProps> = ({ events, theme })
             We are honored to have you witness and share the joy of our holy union and celebration.
           </p>
         </motion.div>
-
+ 
         {/* Event Cards Grid */}
         <div className={`grid gap-8 items-stretch ${(events || []).length === 1 ? 'grid-cols-1 max-w-xl mx-auto' : 'grid-cols-1 md:grid-cols-2'}`}>
           {(events || []).map((event, index) => (
@@ -89,7 +91,7 @@ export const EventsSchedule: React.FC<EventsScheduleProps> = ({ events, theme })
                 className="absolute top-0 inset-x-0 h-1.5"
                 style={{ backgroundColor: theme.primaryColor }}
               />
-
+ 
               <div>
                 {/* Event Tag */}
                 <div className="flex items-center justify-between gap-2 mb-3">
@@ -101,18 +103,18 @@ export const EventsSchedule: React.FC<EventsScheduleProps> = ({ events, theme })
                     <span>{event.timezone}</span>
                   </div>
                 </div>
-
+ 
                 {/* Event Title */}
                 <h3 className="font-serif-display text-2xl font-bold text-[#2E2420] mb-2">
                   {event.title}
                 </h3>
-
+ 
                 {/* Date & Time Info */}
                 <div className="space-y-2 my-4 text-xs sm:text-sm text-[#5C4C41] font-sans-body">
                   <div className="flex items-center gap-2.5">
                     <Calendar className="w-4 h-4 text-[#C5A059] shrink-0" />
                     <span className="font-medium">
-                      {!event.date || event.date.toLowerCase().includes('october') || !event.date.includes('November')
+                      {!event.date || /october|november/i.test(event.date)
                         ? 'Thursday, 14 January 2027'
                         : event.date}
                     </span>
@@ -136,7 +138,7 @@ export const EventsSchedule: React.FC<EventsScheduleProps> = ({ events, theme })
                   </div>
                 </div>
               </div>
-
+ 
               {/* Action Buttons: Copy Address & Google Maps */}
               <div className="pt-4 border-t border-[#EAE0D2] space-y-2 mt-4">
                 <div className="grid grid-cols-2 gap-2">
@@ -159,7 +161,7 @@ export const EventsSchedule: React.FC<EventsScheduleProps> = ({ events, theme })
                       </>
                     )}
                   </button>
-
+ 
                   {/* Open in Google Maps */}
                   <a
                     href={event.mapUrl}
