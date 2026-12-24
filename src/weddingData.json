@@ -33,7 +33,7 @@
   },
   "weddingDate": {
     "targetIso": "2027-01-14T19:00:00",
-    "displayDate": "Tuesday, 14 January 2027",
+    "displayDate": "Thursday, 14 January 2027",
     "dayOfWeek": "Friday"
   },
   "events": [
@@ -41,7 +41,7 @@
       "id": "reception",
       "title": "Wedding Reception",
       "subtitle": "Celebration, Dining & Toast",
-      "date": "Tuesday, 14 January 2027",
+      "date": "Thursday, 14 January 2027",
       "dateIso": "2027-01-14T19:00:00",
       "startTime": "07:00 PM",
       "endTime": "011:00 PM",
