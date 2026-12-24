@@ -16,44 +16,44 @@ import customWeddingData from './weddingData.json';
 
 const baseWeddingConfig: WeddingConfig = {
   meta: {
-    siteTitle: 'The Wedding of Omar & Aya',
+    siteTitle: 'The Wedding of Abdullah & Waad',
     welcomeGreeting: 'Together with their families, joyfully invite you to celebrate their wedding',
   },
 
   // 1. THE COUPLE DETAILS
   couple: {
-    hashtag: '#OmarFoundHisAya',
+    hashtag: '#AbdullahFoundHisWaad',
     quote: {
       arabicText: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً',
       text: '',
       source: 'Surah Ar-Rum (30:21)',
     },
     groom: {
-      name: 'Omar Emad',
-      shortName: 'Omar',
+      name: 'Abdullah Waleed',
+      shortName: 'Abdullah',
       role: 'Groom',
-      fullNameWithTitle: 'Omar Emad',
-      fatherName: 'Mr. Emad',
-      motherName: 'Mrs. Emad',
-      bio: 'An architectural designer with an obsession for classic jazz, morning pour-overs, and Aya’s laughter.',
+      fullNameWithTitle: 'Abdullah Waleed',
+      fatherName: 'Mr. Waleed',
+      motherName: 'Mrs. Waleed',
+      bio: '',
       photoUrl: groomPhoto,
     },
     bride: {
-      name: 'Aya Salah',
-      shortName: 'Aya',
+      name: 'Waad Yehia',
+      shortName: 'Waad',
       role: 'Bride',
-      fullNameWithTitle: 'Aya Salah',
-      fatherName: 'Mr. Salah',
-      motherName: 'Mrs. Salah',
-      bio: 'A botanical illustrator with a heart for vintage novels, tea ceremonies, and traveling the world with Omar.',
+      fullNameWithTitle: 'Waad Yehia',
+      fatherName: 'Mr. Yehia',
+      motherName: 'Mrs. Yehia',
+      bio: '',
       photoUrl: bridePhoto,
     },
   },
 
   // 2. WEDDING DATE & COUNTDOWN TARGET
   weddingDate: {
-    targetIso: '2026-11-20T18:30:00', // Format: YYYY-MM-DDTHH:mm:ss
-    displayDate: 'Friday, 20 November 2026',
+    targetIso: '2027-01-14T19:00:00', // Format: YYYY-MM-DDTHH:mm:ss
+    displayDate: 'Thursday, 14 January 2027',
     dayOfWeek: 'Friday',
   },
 
