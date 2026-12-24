@@ -14,13 +14,13 @@ interface HeroSectionProps {
 
 // Safe date parsing helper to prevent Invalid Time Value crashes
 const getSafeDate = (isoStr?: string): Date => {
-  if (!isoStr) return new Date(2026, 9, 24, 18, 30);
+  if (!isoStr) return new Date(2027, 0, 14, 18, 30);
   const parsed = new Date(isoStr);
   if (!isNaN(parsed.getTime())) return parsed;
   const sanitized = isoStr.trim().replace(' ', 'T');
   const retry = new Date(sanitized);
   if (!isNaN(retry.getTime())) return retry;
-  return new Date(2026, 9, 24, 18, 30);
+  return new Date(2027, 0, 14, 18, 30);
 };
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ config, onScrollToNext }) => {
@@ -162,8 +162,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ config, onScrollToNext
             {config.couple.groom.shortName} <span className="font-serif-display text-4xl sm:text-5xl text-[#C5A059]">&</span> {config.couple.bride.shortName}
           </h1>
           <p className="font-serif-display text-base sm:text-lg text-[#6E5D52] tracking-wide mt-1 font-medium">
-            {!config.weddingDate.displayDate || config.weddingDate.displayDate.toLowerCase().includes('october') || !config.weddingDate.displayDate.includes('November')
-              ? 'Friday, 20 November 2026'
+            {!config.weddingDate.displayDate || /october|november/i.test(config.weddingDate.displayDate)
+              ? 'Thursday, 14 January 2027'
               : config.weddingDate.displayDate}
           </p>
         </motion.div>
