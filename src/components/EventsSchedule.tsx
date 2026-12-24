@@ -113,7 +113,7 @@ export const EventsSchedule: React.FC<EventsScheduleProps> = ({ events, theme })
                     <Calendar className="w-4 h-4 text-[#C5A059] shrink-0" />
                     <span className="font-medium">
                       {!event.date || event.date.toLowerCase().includes('october') || !event.date.includes('November')
-                        ? 'Friday, 20 November 2026'
+                        ? 'Thursday, 14 January 2027'
                         : event.date}
                     </span>
                   </div>
