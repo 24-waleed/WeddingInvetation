@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { Calendar, Clock, MapPin, Sparkles, ChevronDown, Heart } from 'lucide-react';
+import { Calendar, Sparkles, ChevronDown, Heart } from 'lucide-react';
 import { WeddingConfig } from '../types';
 import { WatercolorCorner, WatercolorWreath, WatercolorDivider } from './WatercolorFlorals';
-import { BotanicalRoseFrameCorner, BotanicalRoseArchCrown, GoldenRococoOvalFrame } from './BotanicalRoseDecorations';
+import { GoldenRococoOvalFrame } from './BotanicalRoseDecorations';
 import heroPhoto from '../assets/images/hero_engagement.jfif';
 
 interface HeroSectionProps {
@@ -12,48 +12,42 @@ interface HeroSectionProps {
   onUpdateHeroPhoto?: (newPhotoUrl: string) => void;
 }
 
-// Safe date parsing helper to prevent Invalid Time Value crashes
+const DEFAULT_WEDDING_DATE = new Date('2026-11-20T18:30:00+02:00');
+const DEFAULT_DISPLAY_DATE = 'Friday, 20 November 2026';
+
 const getSafeDate = (isoStr?: string): Date => {
-  if (!isoStr) return new Date(2027, 0, 14, 18, 30);
+  if (!isoStr) return DEFAULT_WEDDING_DATE;
   const parsed = new Date(isoStr);
   if (!isNaN(parsed.getTime())) return parsed;
-  const sanitized = isoStr.trim().replace(' ', 'T');
-  const retry = new Date(sanitized);
+  const retry = new Date(isoStr.trim().replace(' ', 'T'));
   if (!isNaN(retry.getTime())) return retry;
-  return new Date(2027, 0, 14, 18, 30);
+  return DEFAULT_WEDDING_DATE;
 };
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ config, onScrollToNext }) => {
-  const activeTheme = config.themes.find((t) => t.id === config.activeThemeId) || config.themes[0];
+  const activeTheme =
+    config.themes.find((t) => t.id === config.activeThemeId) || config.themes[0];
 
-  // Countdown State
   const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-    isPassed: false,
+    days: 0, hours: 0, minutes: 0, seconds: 0, isPassed: false,
   });
 
   useEffect(() => {
-    const targetDateObj = getSafeDate(config.weddingDate?.targetIso);
-    const targetTime = targetDateObj.getTime();
+    const targetTime = getSafeDate(config.weddingDate?.targetIso).getTime();
 
     const calculateTime = () => {
-      const now = new Date().getTime();
-      const difference = targetTime - now;
-
+      const difference = targetTime - Date.now();
       if (difference <= 0 || isNaN(difference)) {
         setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0, isPassed: true });
         return;
       }
-
-      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-
-      setTimeLeft({ days, hours, minutes, seconds, isPassed: false });
+      setTimeLeft({
+        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+        minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
+        seconds: Math.floor((difference % (1000 * 60)) / 1000),
+        isPassed: false,
+      });
     };
 
     calculateTime();
@@ -61,21 +55,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ config, onScrollToNext
     return () => clearInterval(interval);
   }, [config.weddingDate?.targetIso]);
 
-  // Generate Google Calendar Link safely
   const getGoogleCalendarUrl = () => {
-    const primaryEvent = config.events[0] || {
-      title: `${config.couple.groom.shortName} & ${config.couple.bride.shortName}'s Wedding`,
+    const primaryEvent = config.events?.[0] || {
       venueName: 'Wedding Venue',
       venueAddress: '',
     };
-    const title = encodeURIComponent(`${config.couple.groom.shortName} & ${config.couple.bride.shortName}'s Wedding`);
-    const details = encodeURIComponent(`We are excited to celebrate our wedding with you! ${config.couple.hashtag}`);
-    const location = encodeURIComponent(`${primaryEvent.venueName}, ${primaryEvent.venueAddress}`);
+    const title = encodeURIComponent(
+      `${config.couple.groom.shortName} & ${config.couple.bride.shortName}'s Wedding`
+    );
+    const details = encodeURIComponent(
+      `We are excited to celebrate our wedding with you! ${config.couple.hashtag}`
+    );
+    const location = encodeURIComponent(
+      `${primaryEvent.venueName}, ${primaryEvent.venueAddress}`
+    );
 
     try {
       const startDate = getSafeDate(config.weddingDate?.targetIso);
       const startStr = startDate.toISOString().replace(/-|:|\.\d\d\d/g, '');
-      const endDate = new Date(startDate.getTime() + 4 * 60 * 60 * 1000); // 4 hours later
+      const endDate = new Date(startDate.getTime() + 4 * 60 * 60 * 1000);
       const endStr = endDate.toISOString().replace(/-|:|\.\d\d\d/g, '');
       return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startStr}/${endStr}&details=${details}&location=${location}`;
     } catch {
@@ -84,8 +82,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ config, onScrollToNext
   };
 
   return (
-    <section id="hero" className="relative min-h-[90vh] sm:min-h-screen flex flex-col items-center justify-center pt-12 pb-16 px-4 text-center overflow-hidden">
-      {/* Delicate Watercolor Floral Corners */}
+    <section
+      id="hero"
+      className="relative min-h-[90vh] sm:min-h-screen flex flex-col items-center justify-center pt-12 pb-16 px-4 text-center overflow-hidden"
+    >
       <WatercolorCorner
         tone={activeTheme.floralTone}
         position="top-left"
@@ -97,7 +97,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ config, onScrollToNext
         className="absolute top-0 right-0 w-36 sm:w-56 h-36 sm:h-56"
       />
 
-      {/* Main Container Card */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -105,7 +104,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ config, onScrollToNext
         transition={{ duration: 0.8 }}
         className="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center"
       >
-        {/* Top Pre-title Pill */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#DFC186]/60 bg-[#FAF7F2]/90 backdrop-blur-xs shadow-xs mb-4">
           <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" />
           <span className="text-xs font-sans-body tracking-[0.2em] uppercase text-[#736357] font-medium">
@@ -113,41 +111,35 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ config, onScrollToNext
           </span>
         </div>
 
-        {/* Ornate Oval Image Frame */}
         <div className="relative my-8 group w-full flex justify-center items-center">
           <div className="relative w-64 sm:w-80 h-[22rem] sm:h-[28rem] flex items-center justify-center">
-            {/* The SVG Ornate Frame */}
-            <GoldenRococoOvalFrame 
-              className="absolute inset-0 z-20 w-[100%] h-[100%] left-0 top-0 transition-transform duration-700 group-hover:scale-105" 
-              strokeColor="#CBA153" 
+            <GoldenRococoOvalFrame
+              className="absolute inset-0 z-20 w-[100%] h-[100%] left-0 top-0 transition-transform duration-700 group-hover:scale-105"
+              strokeColor="#CBA153"
             />
-            
-            {/* Oval Masked Image */}
-            <div 
+            <div
               className="relative w-[75%] h-[80%] overflow-hidden bg-[#FAF7F2] z-10 shadow-lg"
               style={{ borderRadius: '50% / 50%' }}
             >
               <img
                 src={heroPhoto}
-                alt="The Happy Couple - Omar & Aya"
+                alt="The Happy Couple - Abdullah & Waad"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-[center_30%] transition-transform duration-1000 group-hover:scale-105"
               />
-              <div 
-                className="absolute inset-0 shadow-[inset_0_0_20px_rgba(0,0,0,0.15)] pointer-events-none" 
+              <div
+                className="absolute inset-0 shadow-[inset_0_0_20px_rgba(0,0,0,0.15)] pointer-events-none"
                 style={{ borderRadius: '50% / 50%' }}
               />
             </div>
           </div>
 
-          {/* Golden Ring Frame Badge */}
           <div className="absolute bottom-[22px] left-1/2 -translate-x-1/2 px-5 py-2 rounded-full bg-white border border-[#DFC186] shadow-xl flex items-center gap-2 text-xs font-serif-display tracking-widest uppercase font-semibold text-[#8C6D3B] z-30">
             <Heart className="w-3 h-3 text-[#B69A5E] fill-[#DFC186]" />
             <span>{config.couple.hashtag}</span>
           </div>
         </div>
 
-        {/* Couple Calligraphy Typography */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -159,19 +151,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ config, onScrollToNext
             The Wedding Of
           </p>
           <h1 className="font-script text-5xl sm:text-7xl text-[#2E2420] my-1 leading-tight tracking-wide">
-            {config.couple.groom.shortName} <span className="font-serif-display text-4xl sm:text-5xl text-[#C5A059]">&</span> {config.couple.bride.shortName}
+            {config.couple.groom.shortName}{' '}
+            <span className="font-serif-display text-4xl sm:text-5xl text-[#C5A059]">&</span>{' '}
+            {config.couple.bride.shortName}
           </h1>
           <p className="font-serif-display text-base sm:text-lg text-[#6E5D52] tracking-wide mt-1 font-medium">
-            {!config.weddingDate.displayDate || /october|november/i.test(config.weddingDate.displayDate)
-              ? 'Thursday, 14 January 2027'
-              : config.weddingDate.displayDate}
+            {config.weddingDate?.displayDate || DEFAULT_DISPLAY_DATE}
           </p>
         </motion.div>
 
-        {/* Watercolor Wreath Accent */}
         <WatercolorWreath tone={activeTheme.floralTone} className="w-56 my-2" />
 
-        {/* Romantic Scripture / Quote */}
         {config.couple.quote && (
           <motion.div
             initial={{ opacity: 0 }}
@@ -189,11 +179,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ config, onScrollToNext
                 "{config.couple.quote.arabicText}"
               </p>
             )}
-            {config.couple.quote.text ? (
+            {config.couple.quote.text && (
               <p className="font-serif-display italic text-sm sm:text-base text-[#6E5D52] leading-relaxed">
                 "{config.couple.quote.text}"
               </p>
-            ) : null}
+            )}
             {config.couple.quote.source && (
               <span className="text-xs font-sans-body font-medium uppercase tracking-widest text-[#9E8E81] mt-1.5 block">
                 — {config.couple.quote.source}
@@ -204,7 +194,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ config, onScrollToNext
 
         <WatercolorDivider tone={activeTheme.floralTone} className="my-4" />
 
-        {/* Live Countdown Timer Cards */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -212,33 +201,48 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ config, onScrollToNext
           transition={{ delay: 0.4 }}
           className="w-full max-w-md my-2"
         >
-          <p className="text-[11px] uppercase font-sans-body tracking-[0.2em] text-[#8C7A6B] mb-3 font-semibold">
-            Counting Down To Our Forever
-          </p>
-
-          <div className="grid grid-cols-4 gap-2 sm:gap-3">
-            {[
-              { label: 'Days', value: timeLeft.days },
-              { label: 'Hours', value: timeLeft.hours },
-              { label: 'Minutes', value: timeLeft.minutes },
-              { label: 'Seconds', value: timeLeft.seconds },
-            ].map((item, idx) => (
-              <div
-                key={idx}
-                className="bg-[#FCFAF6] border border-[#E6DCce] rounded-xl p-2.5 sm:p-3 shadow-xs flex flex-col items-center justify-center relative overflow-hidden"
+          {timeLeft.isPassed ? (
+            <div className="bg-[#FCFAF6] border border-[#E6DCce] rounded-xl p-4 shadow-xs">
+              <p className="font-serif-display text-lg text-[#2E2420] font-semibold">
+                Thank you for celebrating with us
+              </p>
+              <p
+                dir="rtl"
+                className="mt-1 text-base text-[#6E5D52]"
+                style={{ fontFamily: "'Amiri', 'Traditional Arabic', serif" }}
               >
-                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#DFC186] to-transparent opacity-60" />
-                <span className="font-serif-display text-2xl sm:text-3xl font-bold text-[#2E2420]">
-                  {String(item.value).padStart(2, '0')}
-                </span>
-                <span className="text-[10px] font-sans-body uppercase tracking-wider text-[#8C7A6B] mt-0.5">
-                  {item.label}
-                </span>
+                شكرًا لمشاركتنا فرحتنا
+              </p>
+            </div>
+          ) : (
+            <>
+              <p className="text-[11px] uppercase font-sans-body tracking-[0.2em] text-[#8C7A6B] mb-3 font-semibold">
+                Counting Down To Our Forever
+              </p>
+              <div className="grid grid-cols-4 gap-2 sm:gap-3">
+                {[
+                  { label: 'Days', value: timeLeft.days },
+                  { label: 'Hours', value: timeLeft.hours },
+                  { label: 'Minutes', value: timeLeft.minutes },
+                  { label: 'Seconds', value: timeLeft.seconds },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className="bg-[#FCFAF6] border border-[#E6DCce] rounded-xl p-2.5 sm:p-3 shadow-xs flex flex-col items-center justify-center relative overflow-hidden"
+                  >
+                    <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#DFC186] to-transparent opacity-60" />
+                    <span className="font-serif-display text-2xl sm:text-3xl font-bold text-[#2E2420]">
+                      {String(item.value).padStart(2, '0')}
+                    </span>
+                    <span className="text-[10px] font-sans-body uppercase tracking-wider text-[#8C7A6B] mt-0.5">
+                      {item.label}
+                    </span>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </>
+          )}
 
-          {/* Add to Calendar Action Button */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <a
               href={getGoogleCalendarUrl()}
@@ -252,7 +256,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ config, onScrollToNext
           </div>
         </motion.div>
 
-        {/* Smooth Scroll Indicator */}
         {onScrollToNext && (
           <button
             onClick={onScrollToNext}
