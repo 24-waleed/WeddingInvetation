@@ -206,7 +206,7 @@ const baseWeddingConfig: WeddingConfig = {
 
   // 9. RSVP SETTINGS
   rsvpConfig: {
-    deadlineDate: '10 October 2026',
+    deadlineDate: '14 January 2027',
     maxGuestsPerInvite: 4,
     allowPlusOne: true,
     dietaryOptions: ['No Restrictions', 'Vegetarian / Vegan', 'Halal Only', 'Gluten Free', 'Nut Allergies'],
