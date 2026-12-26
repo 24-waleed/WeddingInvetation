@@ -1,5 +1,5 @@
 import { WeddingConfig } from './types';
-import bridePhoto from './assets/images/bride_aya.jpeg';
+import bridePhoto from './assets/images/bride._aya.jpeg';
 import groomPhoto from './assets/images/groom_omar.jpeg';
 import heroPhoto from './assets/images/hero_engagement.jfif';
 import customWeddingData from './weddingData.json';
